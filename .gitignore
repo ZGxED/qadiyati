@@ -1,0 +1,16 @@
+# Flutter / Android
+.dart_tool/
+.flutter-plugins-dependencies
+build/
+.gradle/
+local.properties
+.idea/
+*.iml
+
+# Secrets
+*.jks
+*.keystore
+key.properties
+.env
+*service-account*.json
+*firebase-adminsdk*.json
