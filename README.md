@@ -1,9 +1,9 @@
 # Qadiyati | قضيتي
 
-A Flutter and Firebase shopping app for Android, featuring products connected to
-Palestinian heritage. University final project.
+A Flutter and Firebase shopping app for Android, about Gaza and its people after
+the war. 70% of each order goes to helping families in Gaza (simulated). University final project.
 
-**Status:** planning; app code has not started yet.
+**Status:** in development. Firebase setup steps are in [notes.md](notes.md).
 
 - [Implementation plan](implementationplan.md)
 - [Notes](notes.md)

@@ -1,8 +1,9 @@
 # Qadiyati | قضيتي - Implementation Plan
 
-An Android shopping app for products connected to the Palestinian cause: clothing,
-keffiyehs, accessories, bags and art. Every product tells a story, and every order
-shows the impact it makes.
+An Android shopping app about Gaza and its people after the Gaza-Israel war. It offers
+clothing, keffiyehs, accessories, bags and art. Every product tells a story, and most of
+every order (70%) goes to helping families in Gaza. The donation is simulated for this
+university project.
 
 **Rule for the whole project:** if a team member cannot explain a file, it is too complex.
 
@@ -41,9 +42,12 @@ Palestinian red (accent: favorites, badges, important actions only).
 
 ### Our extra features
 1. **Product story**: a "Story behind this" section on each product.
-2. **Impact counter**: 10% of each order is counted as a *simulated* donation. Profile shows the total.
-3. **Reviews and ratings**: stars and a comment, one review per user per product.
-4. **Admin screen**: add, edit and delete products; change an order's status.
+2. **Gaza family support**: 70% of each order is a *simulated* donation. Checkout shows the split and Profile shows the total.
+3. **Thank-you card**: appears after each order with the amount given to families.
+4. **Shop by city**: each product is linked to a city in Gaza, and users can filter by it.
+5. **Heritage passport**: ordering a product from a city adds its stamp to the profile.
+6. **Admin screen**: add, edit and delete products; change an order's status.
+7. **Reviews and ratings**: built last, only if time allows.
 
 ## 3. Screens
 
@@ -53,8 +57,8 @@ Login <-> Register
 Main (bottom bar)
    |- Home ------> Product details (story, reviews)
    |- Favorites -> Product details
-   |- Cart ------> Checkout -> Order placed
-   |- Profile ---> My orders
+   |- Cart ------> Checkout -> Thank-you card
+   |- Profile ---> My orders, impact total, heritage passport
                 \-> Admin (admin accounts only): Products | Orders
 ```
 
@@ -65,9 +69,9 @@ users/{uid}                    name, email, role ("customer" | "admin"), created
 users/{uid}/cart/{productId}       quantity
 users/{uid}/favorites/{productId}  addedAt
 categories/{id}                name, order
-products/{id}                  name, price, description, story, image, categoryId, createdAt
+products/{id}                  name, price, description, story, image, category, city
 products/{id}/reviews/{uid}    userName, stars (1-5), comment, createdAt
-orders/{id}                    userId, items[], total, donation, address, phone,
+orders/{id}                    userId, customerName, items[], total, donation, address, phone,
                                status, createdAt
 ```
 
@@ -86,13 +90,16 @@ orders/{id}                    userId, items[], total, donation, address, phone,
 
 ```
 lib/
-  main.dart        starts Firebase and the app
-  theme.dart       colors and text styles
-  models/          product, cart_item, order, review, app_user
-  services/        auth_service, product_service, cart_service, ... (ONLY place that uses Firebase)
-  providers/       auth, products, cart, favorites (keep data for the screens)
-  screens/         one file per screen
-  widgets/         product_card, quantity_buttons, ...
+  main.dart            starts Firebase and the app
+  firebase_options.dart  which Firebase project to use (generated)
+  theme.dart           colors
+  helpers.dart         money, donation and form checks
+  sample_data.dart     starting catalog, uploaded once by the admin
+  models/              app_user, product, cart_line, shop_order
+  services/            auth, product, shop (ONLY place that reads or writes Firebase)
+  providers/           user, product, shop (keep live data for the screens)
+  screens/             one file per screen
+  widgets/             parts used by several screens
 ```
 
 Data always flows the same way: **Screen -> Provider -> Service -> Firebase**.
@@ -110,7 +117,7 @@ Each phase ends with the app running on Android and its check passing.
 | 4 | Favorites and cart | Close and reopen the app: both are still there |
 | 5 | Checkout, orders, profile | Order appears in Firestore and in history; cart is emptied |
 | 6 | Security rules | Customer cannot read another user's data or become admin |
-| 7 | Story, impact, reviews, admin | Admin changes a status; customer sees it live |
+| 7 | Story, donation, thank-you card, cities, passport, admin (reviews last) | Admin changes a status; customer sees it live |
 | 8 | Polish, full test, APK, demo practice | Release APK works on a real phone |
 
 Phases 1-6 cover every mandatory requirement. Phase 7 is safe to shorten if time runs out.
@@ -120,7 +127,7 @@ During phases 1-5 the database allows only signed-in users; phase 6 adds the ful
 1. Register a new user and show them in the Firebase console.
 2. Search, filter, open a product and read its story.
 3. Add to favorites and cart, close the app, reopen it: still there.
-4. Check out; show the order in Firestore and the impact counter going up.
+4. Check out; show the thank-you card, the order in Firestore and the new passport stamp.
 5. Log in as admin, mark the order shipped, and show the customer's status change.
 
 ## 8. Who explains what (5 people)

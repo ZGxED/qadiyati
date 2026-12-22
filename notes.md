@@ -20,6 +20,32 @@ Things the team should understand and be ready to explain.
   both happen or neither does.
 - **How is the average rating calculated?** From the product's reviews when its page opens.
 
+## Where to find things in the code
+| Question | File |
+|---|---|
+| How do login and sign up work? | `screens/login_screen.dart`, `services/auth_service.dart` |
+| Where are search and filter? | `filterProducts` in `models/product.dart` |
+| How is the cart saved? | `services/shop_service.dart` |
+| How is an order placed? | `placeOrder` in `services/shop_service.dart` |
+| Where is the 70% donation? | `donationRate` in `helpers.dart` |
+| How does the passport work? | `passportCities` in `models/shop_order.dart` |
+| How is data protected? | `firestore.rules` |
+
+`sample_data.dart` is only a starting catalog. The admin uploads it once with "Load sample
+products"; after that the app always reads products from Firestore.
+
+## Firebase setup (once, on Windows)
+1. Create the project at https://console.firebase.google.com and stay on the free Spark plan.
+2. Authentication -> Sign-in method -> enable Email/Password.
+3. Firestore Database -> Create database -> production mode.
+4. Firestore -> Rules: paste `firestore.rules` and publish.
+5. In the project folder, in PowerShell:
+   `npm install -g firebase-tools`, `firebase login`,
+   `dart pub global activate flutterfire_cli`,
+   `dart pub global run flutterfire_cli:flutterfire configure --platforms=android`
+6. Sign up in the app, then in Firestore open `users/<your id>` and change `role` to `admin`.
+7. In the app: Profile -> Admin -> Load sample products.
+
 ## Known limits (say these honestly)
 - The app calculates the order total. A real shop would recalculate it on a server.
 - The donation is simulated. The app must say so; no money is collected.
@@ -27,7 +53,8 @@ Things the team should understand and be ready to explain.
 
 ## Content rules
 - Product stories must be factually correct. Check each one against a reliable source.
-- Use only images we made or have permission to use, and keep a list of sources here.
+- Use only images we made or have permission to use. The sample illustrations and app icon
+  were drawn for this project.
 
 ## Setup facts
 - Build and run on **Windows** (Android Studio, Windows Flutter), not inside WSL.
@@ -42,9 +69,9 @@ Things the team should understand and be ready to explain.
 - Team of 5. Evaluation: Thursday (assumed 2026-12-24).
 - Repo: https://github.com/ZGxED/qadiyati
 
-## Ideas waiting for a team decision
-- **Shop by city:** each product has a city (Hebron, Nablus, Gaza...) that users can filter by.
-- **Heritage passport:** ordering a product from a city adds its stamp to the user's profile.
+## Ideas chosen
+- **Shop by city**, **heritage passport**, and a **thank-you card** with a 70% donation to Gaza families.
+
+## Ideas not chosen
 - **Did you know?** A short heritage fact on Home, stored in Firestore.
-- **Thank-you card:** after an order, show the product's story and the order's impact.
 - **Tatreez guide:** a small page explaining embroidery patterns, linked from products.
