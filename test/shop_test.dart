@@ -40,7 +40,8 @@ void main() {
       CartLine(sampleProducts[2], 1), // 300
     ];
     expect(cartTotal(lines), 1000);
-    expect(donationFor(1000), closeTo(700, 0.001));
+    expect(donationFor(1000), 700);
+    expect(money(donationFor(350)), '245 EGP');
     expect(money(1000), '1000 EGP');
     expect(money(99.5), '99.50 EGP');
   });

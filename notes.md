@@ -59,7 +59,8 @@ products"; after that the app always reads products from Firestore.
 ## Setup facts
 - Build and run on **Windows** (Android Studio, Windows Flutter), not inside WSL.
 - Flutter 3.47.5 (stable), Dart 3.13.4.
-- Demo on a real Android phone, with the Pixel_5 emulator as backup. Neither is tested yet.
+- Demo on a real Android phone (not tested yet). The Pixel_5 emulator cannot run the app: it is
+  32-bit. Create one with an x86_64 image in Android Studio -> Device Manager.
 - Firebase CLI and FlutterFire CLI still need installing on Windows.
 - This repo is public: never commit signing keys, service account files or passwords.
 

@@ -1,7 +1,9 @@
 /// Part of every order that goes to families in Gaza (simulated).
 const donationRate = 0.70;
 
-double donationFor(double total) => total * donationRate;
+/// Rounded to two decimals, because 350 * 0.70 is 244.99999999999997 in code.
+double donationFor(double total) =>
+    (total * donationRate * 100).round() / 100;
 
 /// 250 -> "250 EGP", 99.5 -> "99.50 EGP"
 String money(double amount) {

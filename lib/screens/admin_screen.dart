@@ -55,7 +55,7 @@ class _ProductsTab extends StatelessWidget {
           label: const Text('Add product'),
           onPressed: data.categories.isEmpty ? null : edit,
         ),
-        if (data.products.isEmpty)
+        if (data.products.isEmpty || data.categories.isEmpty)
           TextButton(
             onPressed: () => trySave(
               context,
