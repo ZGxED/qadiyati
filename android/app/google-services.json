@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "372178801065",
+    "project_id": "qadiyati-2981a",
+    "storage_bucket": "qadiyati-2981a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:372178801065:android:8228291035c8a93771b4b8",
+        "android_client_info": {
+          "package_name": "com.qadiyati.qadiyati"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "372178801065-5mu3koge6v4d1g9aovlivrrr4cfh532v.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAhQl9AMy99jU6I0DK2EG2urtsbdzuvKSo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "372178801065-5mu3koge6v4d1g9aovlivrrr4cfh532v.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

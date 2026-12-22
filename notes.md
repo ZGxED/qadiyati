@@ -59,14 +59,15 @@ products"; after that the app always reads products from Firestore.
 ## Setup facts
 - Build and run on **Windows** (Android Studio, Windows Flutter), not inside WSL.
 - Flutter 3.47.5 (stable), Dart 3.13.4.
-- Demo on a real Android phone (not tested yet). The Pixel_5 emulator cannot run the app: it is
-  32-bit. Create one with an x86_64 image in Android Studio -> Device Manager.
-- Firebase CLI and FlutterFire CLI still need installing on Windows.
+- Demo on a real Android phone (not tested yet), with a 64-bit (x86_64) emulator as backup.
+  Old 32-bit emulators cannot run the app.
+- Teammates: clone the repo, then run `flutter pub get` and `flutter run`. No Firebase setup needed.
+- The Firebase keys in this repo only identify our project. `firestore.rules` protects the data.
 - This repo is public: never commit signing keys, service account files or passwords.
 
 ## Answers from the team
 - University project, not an existing store: we create our own sample products and logo.
-- No Firebase project exists yet; the repo owner will create and own it.
+- The repo owner owns the Firebase project (`qadiyati-2981a`).
 - Team of 5. Evaluation: Thursday (assumed 2026-12-24).
 - Repo: https://github.com/ZGxED/qadiyati
 

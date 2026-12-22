@@ -1,10 +1,10 @@
 # Qadiyati - Progress
 
-**Now:** the app is built and works against a local test Firebase. Next: connect the real
-Firebase project, then test on a real Android phone.
+**Now:** the app opens on Android and uses the real Firebase project. Next: sign up, make the
+owner an admin, load the sample products, and test every feature on Android.
 
 - [x] **Phase 0 - Planning**
-- [ ] **Phase 1 - Setup:** project and theme done; real Firebase project not connected yet
+- [x] **Phase 1 - Setup:** project, theme and real Firebase project connected; opens on Android
 - [ ] **Phase 2 - Authentication:** works in the local walkthrough; still to check on Android
 - [ ] **Phase 3 - Products:** works in the local walkthrough; still to check on Android
 - [ ] **Phase 4 - Favorites and cart:** works in the local walkthrough; still to check on Android
@@ -23,3 +23,5 @@ Firebase project, then test on a real Android phone.
   stuck without categories, donation showed "245.00", and a message covered Checkout too long.
 - **2026-12-22** - The Pixel_5 emulator uses an old 32-bit image and cannot run the app.
   A new emulator with an x86_64 image is needed as backup for the demo.
+- **2026-12-23** - Real Firebase project connected. The app opens on a new 64-bit Android 14
+  emulator (Qadiyati_Phone). Only the login screen has been checked there so far.
