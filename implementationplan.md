@@ -26,7 +26,7 @@ Palestinian red (accent: favorites, badges, important actions only).
 
 | Requirement | Where it is met | Phase |
 |---|---|---|
-| Sign up, login, logout | Login and Register screens, Profile | 2 |
+| Sign up, login, logout | Login and Register screens, Forgot password, Profile | 2 |
 | Input validation | All forms | 2, 5, 7 |
 | Home with products | Home screen, from Firestore | 3 |
 | Categories | Category chips on Home | 3 |
@@ -56,7 +56,7 @@ Palestinian red (accent: favorites, badges, important actions only).
 ```
 Loading screen (map of Palestine)
    |
-Login <-> Register
+Login <-> Register, Forgot password
    |
 Main (bottom bar)
    |- Home ------> Product details (story, reviews)

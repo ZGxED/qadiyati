@@ -29,3 +29,5 @@ checking every feature on Android.
 - **2026-12-23** - Added the loading screen (map of Palestine) and Contact us, with a Messages tab
   for admins. 28 rules checks and 6 tests pass. Both screens open on the emulator; sending a
   message needs the updated rules to be published first.
+- **2026-12-24** - The team tested the app on a real phone and it works. Added Forgot password
+  (Firebase emails a reset link); still to try with a real email.

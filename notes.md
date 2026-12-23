@@ -20,10 +20,16 @@ Things the team should understand and be ready to explain.
   both happen or neither does.
 - **How is the average rating calculated?** From the product's reviews when its page opens.
 
+- **Why does login say "Wrong email or password"?** Saying which one is wrong would tell a
+  stranger that the email has an account. Forgot password says "If this email has an account"
+  for the same reason. Sign up does say when an email is already used, so people know to log in.
+- **Can two accounts use one email?** No. Firebase Authentication refuses the second sign up.
+
 ## Where to find things in the code
 | Question | File |
 |---|---|
 | How do login and sign up work? | `screens/login_screen.dart`, `services/auth_service.dart` |
+| How does Forgot password work? | `screens/forgot_password_screen.dart`, `sendPasswordReset` in `services/auth_service.dart` |
 | Where are search and filter? | `filterProducts` in `models/product.dart` |
 | How is the cart saved? | `services/shop_service.dart` |
 | How is an order placed? | `placeOrder` in `services/shop_service.dart` |
@@ -61,7 +67,7 @@ products"; after that the app always reads products from Firestore.
 ## Setup facts
 - Build and run on **Windows** (Android Studio, Windows Flutter), not inside WSL.
 - Flutter 3.47.5 (stable), Dart 3.13.4.
-- Demo on a real Android phone (not tested yet), with a 64-bit (x86_64) emulator as backup.
+- Demo on a real Android phone (tested by the team), with a 64-bit (x86_64) emulator as backup.
   Old 32-bit emulators cannot run the app.
 - Teammates: clone the repo, then run `flutter pub get` and `flutter run`. No Firebase setup needed.
 - The Firebase keys in this repo only identify our project. `firestore.rules` protects the data.

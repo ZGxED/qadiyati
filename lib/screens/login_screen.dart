@@ -6,6 +6,7 @@ import '../providers/user_provider.dart';
 import '../services/auth_service.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import 'forgot_password_screen.dart';
 
 /// One form for both login and sign up. The sign-up version also asks for a name.
 class LoginScreen extends StatefulWidget {
@@ -49,6 +50,16 @@ class _LoginScreenState extends State<LoginScreen> {
     }
     if (mounted) setState(() => _loading = false);
   }
+
+  void _forgotPassword() => Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (_) => ForgotPasswordScreen(
+        email: _email.text.trim(),
+        sendLink: context.read<UserProvider>().service.sendPasswordReset,
+      ),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -99,6 +110,14 @@ class _LoginScreenState extends State<LoginScreen> {
                     obscureText: true,
                     validator: validatePassword,
                   ),
+                  if (!_isSignUp)
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: TextButton(
+                        onPressed: _loading ? null : _forgotPassword,
+                        child: const Text('Forgot password?'),
+                      ),
+                    ),
                   const SizedBox(height: 20),
                   LoadingButton(
                     text: _isSignUp ? 'Create account' : 'Log in',

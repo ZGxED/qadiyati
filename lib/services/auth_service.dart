@@ -32,6 +32,16 @@ class AuthService {
   Future<void> login(String email, String password) =>
       _auth.signInWithEmailAndPassword(email: email, password: password);
 
+  /// Firebase emails a link for choosing a new password.
+  Future<void> sendPasswordReset(String email) async {
+    try {
+      await _auth.sendPasswordResetEmail(email: email);
+    } on FirebaseAuthException catch (error) {
+      // Do not reveal that this email has no account.
+      if (error.code != 'user-not-found') rethrow;
+    }
+  }
+
   Future<void> logout() => _auth.signOut();
 }
 
