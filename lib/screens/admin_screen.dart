@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../helpers.dart';
+import '../models/contact_message.dart';
 import '../models/product.dart';
 import '../models/shop_order.dart';
 import '../providers/product_provider.dart';
 import '../providers/shop_provider.dart';
 import '../sample_data.dart';
+import '../services/contact_service.dart';
 import '../widgets/common.dart';
 import 'orders_screen.dart';
 import 'product_form_screen.dart';
@@ -18,7 +20,7 @@ class AdminScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
-      length: 2,
+      length: 3,
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Admin'),
@@ -26,10 +28,13 @@ class AdminScreen extends StatelessWidget {
             tabs: [
               Tab(text: 'Products'),
               Tab(text: 'Orders'),
+              Tab(text: 'Messages'),
             ],
           ),
         ),
-        body: const TabBarView(children: [_ProductsTab(), _OrdersTab()]),
+        body: const TabBarView(
+          children: [_ProductsTab(), _OrdersTab(), _MessagesTab()],
+        ),
       ),
     );
   }
@@ -151,6 +156,53 @@ class _OrdersTabState extends State<_OrdersTab> {
                     context,
                     () => _service.setStatus(order.id, status!),
                   ),
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _MessagesTab extends StatefulWidget {
+  const _MessagesTab();
+
+  @override
+  State<_MessagesTab> createState() => _MessagesTabState();
+}
+
+class _MessagesTabState extends State<_MessagesTab> {
+  final _messages = ContactService().all();
+
+  @override
+  Widget build(BuildContext context) {
+    return StreamBuilder<List<ContactMessage>>(
+      stream: _messages,
+      builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return const EmptyState(
+            icon: Icons.cloud_off,
+            text: 'Could not load messages.',
+          );
+        }
+        if (!snapshot.hasData) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        if (snapshot.data!.isEmpty) {
+          return const EmptyState(
+            icon: Icons.forum_outlined,
+            text: 'No messages yet.',
+          );
+        }
+        return ListView(
+          padding: const EdgeInsets.all(12),
+          children: [
+            for (final message in snapshot.data!)
+              Card(
+                child: ListTile(
+                  title: Text(message.text),
+                  subtitle: Text('${message.name} - ${message.email}'),
                 ),
               ),
           ],

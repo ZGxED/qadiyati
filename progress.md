@@ -1,7 +1,8 @@
 # Qadiyati - Progress
 
-**Now:** the app opens on Android and uses the real Firebase project. Next: sign up, make the
-owner an admin, load the sample products, and test every feature on Android.
+**Now:** the sample products are loaded and a first order was placed on Android with the real
+Firebase project. Next: publish the updated `firestore.rules`, send a test message, and finish
+checking every feature on Android.
 
 - [x] **Phase 0 - Planning**
 - [x] **Phase 1 - Setup:** project, theme and real Firebase project connected; opens on Android
@@ -25,3 +26,6 @@ owner an admin, load the sample products, and test every feature on Android.
   A new emulator with an x86_64 image is needed as backup for the demo.
 - **2026-12-23** - Real Firebase project connected. The app opens on a new 64-bit Android 14
   emulator (Qadiyati_Phone). Only the login screen has been checked there so far.
+- **2026-12-23** - Added the loading screen (map of Palestine) and Contact us, with a Messages tab
+  for admins. 28 rules checks and 6 tests pass. Both screens open on the emulator; sending a
+  message needs the updated rules to be published first.

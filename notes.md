@@ -29,6 +29,8 @@ Things the team should understand and be ready to explain.
 | How is an order placed? | `placeOrder` in `services/shop_service.dart` |
 | Where is the 70% donation? | `donationRate` in `helpers.dart` |
 | How does the passport work? | `passportCities` in `models/shop_order.dart` |
+| How does the loading screen work? | `StartScreen` in `main.dart`, `screens/splash_screen.dart` |
+| How does Contact us work? | `screens/contact_screen.dart`, `services/contact_service.dart` |
 | How is data protected? | `firestore.rules` |
 
 `sample_data.dart` is only a starting catalog. The admin uploads it once with "Load sample

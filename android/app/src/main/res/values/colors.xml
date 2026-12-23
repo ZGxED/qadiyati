@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Same beige as lib/theme.dart, so the app opens without a white flash -->
+    <color name="beige">#F7F1E3</color>
+</resources>

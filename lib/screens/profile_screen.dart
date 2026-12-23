@@ -7,6 +7,7 @@ import '../providers/user_provider.dart';
 import '../sample_data.dart';
 import '../theme.dart';
 import 'admin_screen.dart';
+import 'contact_screen.dart';
 import 'orders_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -68,6 +69,11 @@ class ProfileScreen extends StatelessWidget {
             title: const Text('My orders'),
             trailing: Text('${shop.orders.length}'),
             onTap: () => open(const OrdersScreen()),
+          ),
+          ListTile(
+            leading: const Icon(Icons.forum_outlined),
+            title: const Text('Contact us'),
+            onTap: () => open(const ContactScreen()),
           ),
           if (user.isAdmin)
             ListTile(

@@ -8,6 +8,7 @@ import 'providers/shop_provider.dart';
 import 'providers/user_provider.dart';
 import 'screens/login_screen.dart';
 import 'screens/main_screen.dart';
+import 'screens/splash_screen.dart';
 import 'theme.dart';
 
 Future<void> main() async {
@@ -46,16 +47,30 @@ class QadiyatiApp extends StatelessWidget {
   }
 }
 
-/// Shows the shop when logged in, otherwise the login screen.
-class StartScreen extends StatelessWidget {
+/// Shows the loading screen, then the shop when logged in, otherwise the login.
+class StartScreen extends StatefulWidget {
   const StartScreen({super.key});
+
+  @override
+  State<StartScreen> createState() => _StartScreenState();
+}
+
+class _StartScreenState extends State<StartScreen> {
+  bool _showSplash = true;
+
+  @override
+  void initState() {
+    super.initState();
+    // Loading is often very fast, so keep the drawing visible for a moment.
+    Future.delayed(const Duration(milliseconds: 2500), () {
+      if (mounted) setState(() => _showSplash = false);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final user = context.watch<UserProvider>();
-    if (user.loading) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
-    }
+    if (_showSplash || user.loading) return const SplashScreen();
     return user.uid == null ? const LoginScreen() : const MainScreen();
   }
 }

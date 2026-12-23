@@ -48,18 +48,22 @@ Palestinian red (accent: favorites, badges, important actions only).
 5. **Heritage passport**: ordering a product from a city adds its stamp to the profile.
 6. **Admin screen**: add, edit and delete products; change an order's status.
 7. **Reviews and ratings**: built last, only if time allows.
+8. **Loading screen**: a drawing of Palestine with olive branches, poppies, a dove and a heart on Gaza.
+9. **Contact us**: customers write to the team; admins read the messages.
 
 ## 3. Screens
 
 ```
+Loading screen (map of Palestine)
+   |
 Login <-> Register
    |
 Main (bottom bar)
    |- Home ------> Product details (story, reviews)
    |- Favorites -> Product details
    |- Cart ------> Checkout -> Thank-you card
-   |- Profile ---> My orders, impact total, heritage passport
-                \-> Admin (admin accounts only): Products | Orders
+   |- Profile ---> My orders, impact total, heritage passport, Contact us
+                \-> Admin (admin accounts only): Products | Orders | Messages
 ```
 
 ## 4. Firestore structure
@@ -73,6 +77,7 @@ products/{id}                  name, price, description, story, image, category,
 products/{id}/reviews/{uid}    userName, stars (1-5), comment, createdAt
 orders/{id}                    userId, customerName, items[], total, donation, address, phone,
                                status, createdAt
+messages/{id}                  userId, name, email, text, createdAt
 ```
 
 - Cart and favorites live under the user, so they are private and survive closing the app.
@@ -84,6 +89,7 @@ orders/{id}                    userId, customerName, items[], total, donation, a
 - Cart and favorites: only their owner.
 - Reviews: a user can write only their own.
 - Orders: a user creates and reads their own; only admins read all or change status.
+- Messages: a user sends their own; only admins read them.
 - `role`: users can never change it. The first admin is set by hand in the Firebase console.
 
 ## 5. Code structure
