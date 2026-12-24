@@ -142,7 +142,23 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 <section class="slide" id="s3" data-notes="Speaker 1. Do not read every line. Say: every mandatory requirement is in the app, and we will show the important ones live. Firebase Storage was 'if needed': our images ship inside the app, or the admin pastes an image link, so we did not need it.">
 <h2>Every mandatory requirement is in the app</h2><div class="body" style="top:180px"><div class="req" id="reqs"></div></div></section>
 
-<section class="slide" id="s4" data-notes="Speaker 2. Press the arrow to move through the app. Push puts a screen on top. Pop removes it. The tabs at the bottom do not push anything: they switch between four screens that stay alive in an IndexedStack. After ordering we use pushReplacement, so Back cannot return to a checkout that is already finished.">
+<section class="slide" id="s11" data-notes="Speaker 1. The first thing a new user sees is the login form. The Form has a key. Pressing the button asks the key to validate every field. A validator returns an error text, or null when the value is good. Controllers read what the user typed, and we dispose them when the screen closes so they do not waste memory. We only contact Firebase when everything is valid.">
+<h2>Forms are checked before anything reaches Firebase</h2>
+<div class="body row" style="top:170px;gap:84px"><div class="ph" id="fm" style="height:600px"></div>
+<div style="flex:1"><pre style="font-size:20px"><i>String?</i> validateEmail(String? value) {
+  <i>final</i> valid = RegExp(<u>r'^[^@\s]+@[^@\s]+\.[^@\s]+$'</u>);
+  <i>return</i> valid.hasMatch((value ?? '').trim())
+      ? null                  <s>// good</s>
+      : <u>'Enter a valid email'</u>; <s>// shown in red</s>
+}</pre><table style="margin-top:20px"><tr><td style="width:300px"><b>GlobalKey</b></td><td>Checks the whole form with one call</td></tr><tr><td><b>TextEditingController</b></td><td>Reads what the user typed</td></tr><tr><td><b>dispose()</b></td><td>Frees the controllers when the screen closes</td></tr><tr><td><b>obscureText</b></td><td>Hides the password; the eye button shows it</td></tr></table></div></div></section>
+
+<section class="slide cloud" id="s12" data-notes="Speaker 1. This slide is dark because this part lives on Google's servers. Every dark slide means the cloud. Firebase keeps the passwords, we never see them. authStateChanges is a stream: it tells the app when someone logs in or out, so we never navigate to Home by hand. That is also why you stay logged in after closing the app. The login error is the same for a wrong email and a wrong password, so strangers cannot find out who has an account.">
+<h2>Firebase Authentication decides which screen opens</h2>
+<div class="body row" style="top:190px;gap:80px"><div style="width:660px"><div class="node">The app starts<br><span class="cap"><code>await Firebase.initializeApp(...)</code></span></div><div style="height:34px;width:4px;background:#7d8a4f;margin-left:50px"></div><div class="node"><b>authStateChanges()</b><br><span class="cap">A live stream: who is logged in now?</span></div>
+<div class="row" style="gap:28px;margin-top:34px"><div class="node" id="au0" style="flex:1"><b>Nobody</b><br>LoginScreen</div><div class="node" id="au1" style="flex:1"><b>A user</b><br>MainScreen</div></div><p id="aut" style="margin-top:26px;height:70px"></p></div>
+<div style="flex:1"><table><tr><th>What happens</th><th>What the app says</th></tr><tr><td>Email already used</td><td>This email already has an account.</td></tr><tr><td>Wrong email</td><td rowspan="2">Wrong email or password.<br><span class="cap">The same message, for security</span></td></tr><tr><td>Wrong password</td></tr><tr><td>No internet</td><td>Check your internet connection.</td></tr><tr><td>Forgot password</td><td>If this email has an account, we sent it a link…</td></tr></table></div></div></section>
+
+<section class="slide" id="s4" data-notes="Speaker 2. The user is logged in, so now we are in the shop. Press the arrow to move through the app. Push puts a screen on top. Pop removes it. The tabs at the bottom do not push anything: they switch between four screens that stay alive in an IndexedStack. After ordering we use pushReplacement, so Back cannot return to a checkout that is already finished.">
 <h2>Navigation is a stack of screens</h2>
 <div class="body row" style="top:160px;gap:90px"><div class="ph" id="nav"></div>
 <div style="padding-top:30px"><p id="navt" style="font-size:31px;font-weight:650;height:50px"></p><p id="navd" style="height:120px;width:560px" class="cap"></p><div class="stk" id="stk"><div>MainScreen</div><div>ProductScreen</div><div>CheckoutScreen</div><div>ThankYouScreen</div></div></div>
@@ -206,43 +222,6 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 <div class="row" style="gap:34px"><div><div class="ph" id="pa" style="width:300px;height:500px"></div><p class="cap" style="text-align:center;margin-top:8px">Home</p></div><div><div class="ph" id="pb" style="width:300px;height:500px"></div><p class="cap" style="text-align:center;margin-top:8px">Favorites</p></div></div></div>
 <p id="pt" style="position:absolute;left:88px;bottom:92px;font-weight:600;font-size:26px"></p></section>
 
-<section class="slide" id="s11" data-notes="Speaker 3. The Form has a key. Pressing the button asks the key to validate every field. A validator returns an error text, or null when the value is good. Controllers read what the user typed, and we dispose them when the screen closes so they do not waste memory. We only contact Firebase when everything is valid.">
-<h2>Forms are checked before anything reaches Firebase</h2>
-<div class="body row" style="top:170px;gap:84px"><div class="ph" id="fm" style="height:600px"></div>
-<div style="flex:1"><pre style="font-size:20px"><i>String?</i> validateEmail(String? value) {
-  <i>final</i> valid = RegExp(<u>r'^[^@\s]+@[^@\s]+\.[^@\s]+$'</u>);
-  <i>return</i> valid.hasMatch((value ?? '').trim())
-      ? null                  <s>// good</s>
-      : <u>'Enter a valid email'</u>; <s>// shown in red</s>
-}</pre><table style="margin-top:20px"><tr><td style="width:300px"><b>GlobalKey</b></td><td>Checks the whole form with one call</td></tr><tr><td><b>TextEditingController</b></td><td>Reads what the user typed</td></tr><tr><td><b>dispose()</b></td><td>Frees the controllers when the screen closes</td></tr><tr><td><b>obscureText</b></td><td>Hides the password; the eye button shows it</td></tr></table></div></div></section>
-
-<section class="slide cloud" id="s12" data-notes="Speaker 1. From here the slides are dark: this is the part that lives on Google's servers. Firebase keeps the passwords, we never see them. authStateChanges is a stream: it tells the app when someone logs in or out, so we never navigate to Home by hand. That is also why you stay logged in after closing the app. The login error is the same for a wrong email and a wrong password, so strangers cannot find out who has an account.">
-<h2>Firebase Authentication decides which screen opens</h2>
-<div class="body row" style="top:190px;gap:80px"><div style="width:660px"><div class="node">The app starts<br><span class="cap"><code>await Firebase.initializeApp(...)</code></span></div><div style="height:34px;width:4px;background:#7d8a4f;margin-left:50px"></div><div class="node"><b>authStateChanges()</b><br><span class="cap">A live stream: who is logged in now?</span></div>
-<div class="row" style="gap:28px;margin-top:34px"><div class="node" id="au0" style="flex:1"><b>Nobody</b><br>LoginScreen</div><div class="node" id="au1" style="flex:1"><b>A user</b><br>MainScreen</div></div><p id="aut" style="margin-top:26px;height:70px"></p></div>
-<div style="flex:1"><table><tr><th>What happens</th><th>What the app says</th></tr><tr><td>Email already used</td><td>This email already has an account.</td></tr><tr><td>Wrong email</td><td rowspan="2">Wrong email or password.<br><span class="cap">The same message, for security</span></td></tr><tr><td>Wrong password</td></tr><tr><td>No internet</td><td>Check your internet connection.</td></tr><tr><td>Forgot password</td><td>If this email has an account, we sent it a link…</td></tr></table></div></div></section>
-
-<section class="slide cloud" id="s13" data-notes="Speaker 5. Firestore is NoSQL: collections hold documents, and documents hold fields. The path always alternates collection, document, collection, document. Cart and favorites are subcollections inside the user, so they are private. Orders copy the product name and price. That is denormalization: if the price changes tomorrow, the old receipt stays correct.">
-<h2>Cloud Firestore stores collections of documents</h2>
-<div class="body row" style="top:180px;gap:70px"><div class="fs" id="fs" style="width:760px"><div>users / {uid} <span>name, email, role</span></div><div style="margin-left:48px">cart / {productId} <span>quantity</span></div><div style="margin-left:48px">favorites / {productId} <span>addedAt</span></div><div style="margin-top:14px">products / {id} <span>name, price, story, city…</span></div><div>categories / {id} <span>name, order</span></div><div style="margin-top:14px">orders / {id} <span>userId, total, status…</span></div><div style="margin-left:48px">items[ ] <span>copied name and price</span></div><div style="margin-top:14px">messages / {id} <span>name, email, text</span></div>
-<p id="fsd" style="margin-top:30px;height:110px;width:720px;font-family:var(--f)"></p></div>
-<div style="flex:1"><table><tr><th>SQL</th><th>Firestore</th></tr><tr><td>Table</td><td>Collection</td></tr><tr><td>Row</td><td>Document</td></tr><tr><td>Column</td><td>Field</td></tr><tr><td>Primary key</td><td>Document ID</td></tr></table><pre style="margin-top:30px;font-size:19px"><s>// live: runs again on every change</s>
-_db.collection(<u>'products'</u>)
-   .<i>snapshots</i>()</pre></div></div></section>
-
-<section class="slide cloud" id="s14" data-notes="Speaker 4. Placing an order does two things: create the order and empty the cart. If only one of them worked, the customer could have an order and still a full cart. A batch prevents that: both happen, or neither does. Press the arrow for success, and again to see the server reject it: the cart is still full and no order exists.">
-<h2>An order is saved in one batch: everything or nothing</h2>
-<div class="body" style="top:180px"><div class="row" style="gap:60px;align-items:center"><div class="box"><h3>users / {uid} / cart</h3><div id="bc"><div class="it"><span>Classic Keffiyeh</span><b>× 2</b></div><div class="it"><span>Gaza T-Shirt</span><b>× 1</b></div></div></div><p id="bm" style="width:190px;text-align:center;font-weight:700;font-size:25px"></p><div class="box"><h3>orders</h3><div id="bo"><div class="it" style="display:block">Total 1000 EGP<br>Donation 700 EGP<br>Status: pending</div></div></div></div>
-<pre style="margin-top:30px;font-size:20px"><i>final</i> batch = _db.batch();
-batch.set(_db.collection(<u>'orders'</u>).doc(), {...});   <s>// create the order</s>
-batch.delete(_cart(uid).doc(line.product.id));     <s>// empty the cart</s>
-<i>return</i> batch.commit();                             <s>// both, or neither</s></pre></div></section>
-
-<section class="slide cloud" id="s15" data-notes="Speaker 5. Authentication says who you are. Rules say what you may do. They run on Google's servers, so even a hacked copy of the app cannot skip them. Hiding the Admin button is only for looks. The rules are the real protection.">
-<h2>Security rules run on the server, not in the app</h2>
-<div class="body" style="top:170px"><div class="rq"><span>Customer</span><span>Reads their own orders<small>resource.data.userId == request.auth.uid</small></span><span class="vd ok" data-s="1">Allowed</span></div><div class="rq"><span>Customer</span><span>Reads someone else’s orders<small>userId is not equal to request.auth.uid</small></span><span class="vd no2" data-s="2">Denied</span></div><div class="rq"><span>Customer</span><span>Makes themselves admin<small>request.resource.data.role == resource.data.role</small></span><span class="vd no2" data-s="3">Denied</span></div><div class="rq"><span>Admin</span><span>Changes an order to shipped<small>isAdmin() and only the status field changes</small></span><span class="vd ok" data-s="4">Allowed</span></div>
-<p style="margin-top:26px"><b>Authentication</b> answers “who are you?” <b>Rules</b> answer “are you allowed?”</p></div></section>
-
 <section class="slide" id="s16" data-notes="Speaker 3. We did not color every button by hand. One file, theme.dart, holds the colors and shapes, and MaterialApp gives them to every screen. Press the arrow to see the same screen before and after our theme. These slides use the same three colors.">
 <h2>One theme file gives every screen the same look</h2>
 <div class="body row" style="top:170px;gap:84px"><div class="ph" id="th" style="height:600px"></div><div style="flex:1"><p id="tht" style="font-size:29px;font-weight:650;margin-bottom:20px"></p><div class="sw"><div style="background:#55652F">Olive<br>main</div><div style="background:#F7F1E3;color:var(--ink);border:2px solid var(--sand)">Beige<br>background</div><div style="background:#B3262E">Red<br>accents</div></div><pre style="margin-top:28px"><i>final</i> appTheme = <u>ThemeData</u>(
@@ -255,7 +234,33 @@ batch.delete(_cart(uid).doc(line.product.id));     <s>// empty the cart</s>
   ...
 );</pre></div></div></section>
 
-<section class="slide" id="s17" data-notes="Speaker 4. This is real code from our app, shortened. Be ready to explain each one: a class is a blueprint, ?? gives a default value when something is null, a List keeps items in order, a Map finds a value by its key, async and await wait for the internet without freezing the screen.">
+<section class="slide cloud" id="s13" data-notes="Speaker 4. The dark slides are back: this is our online database. Firestore is NoSQL: collections hold documents, and documents hold fields. The path always alternates collection, document, collection, document. Cart and favorites are subcollections inside the user, so they are private. Orders copy the product name and price. That is denormalization: if the price changes tomorrow, the old receipt stays correct.">
+<h2>Cloud Firestore stores collections of documents</h2>
+<div class="body row" style="top:180px;gap:70px"><div class="fs" id="fs" style="width:760px"><div>users / {uid} <span>name, email, role</span></div><div style="margin-left:48px">cart / {productId} <span>quantity</span></div><div style="margin-left:48px">favorites / {productId} <span>addedAt</span></div><div style="margin-top:14px">products / {id} <span>name, price, story, city…</span></div><div>categories / {id} <span>name, order</span></div><div style="margin-top:14px">orders / {id} <span>userId, total, status…</span></div><div style="margin-left:48px">items[ ] <span>copied name and price</span></div><div style="margin-top:14px">messages / {id} <span>name, email, text</span></div>
+<p id="fsd" style="margin-top:30px;height:110px;width:720px;font-family:var(--f)"></p></div>
+<div style="flex:1"><table><tr><th>SQL</th><th>Firestore</th></tr><tr><td>Table</td><td>Collection</td></tr><tr><td>Row</td><td>Document</td></tr><tr><td>Column</td><td>Field</td></tr><tr><td>Primary key</td><td>Document ID</td></tr></table><pre style="margin-top:30px;font-size:19px"><s>// live: runs again on every change</s>
+_db.collection(<u>'products'</u>)
+   .<i>snapshots</i>()</pre></div></div></section>
+
+<section class="slide cloud" id="s15" data-notes="Speaker 4. Authentication says who you are. Rules say what you may do. They run on Google's servers, so even a hacked copy of the app cannot skip them. Hiding the Admin button is only for looks. The rules are the real protection.">
+<h2>Security rules run on the server, not in the app</h2>
+<div class="body" style="top:170px"><div class="rq"><span>Customer</span><span>Reads their own orders<small>resource.data.userId == request.auth.uid</small></span><span class="vd ok" data-s="1">Allowed</span></div><div class="rq"><span>Customer</span><span>Reads someone else’s orders<small>userId is not equal to request.auth.uid</small></span><span class="vd no2" data-s="2">Denied</span></div><div class="rq"><span>Customer</span><span>Makes themselves admin<small>request.resource.data.role == resource.data.role</small></span><span class="vd no2" data-s="3">Denied</span></div><div class="rq"><span>Admin</span><span>Changes an order to shipped<small>isAdmin() and only the status field changes</small></span><span class="vd ok" data-s="4">Allowed</span></div>
+<p style="margin-top:26px"><b>Authentication</b> answers “who are you?” <b>Rules</b> answer “are you allowed?”</p></div></section>
+
+<section class="slide cloud" id="s14" data-notes="Speaker 5. Now we use that database to place an order. Placing an order does two things: create the order and empty the cart. If only one of them worked, the customer could have an order and still a full cart. A batch prevents that: both happen, or neither does. Press the arrow for success, and again to see the server reject it: the cart is still full and no order exists.">
+<h2>An order is saved in one batch: everything or nothing</h2>
+<div class="body" style="top:180px"><div class="row" style="gap:60px;align-items:center"><div class="box"><h3>users / {uid} / cart</h3><div id="bc"><div class="it"><span>Classic Keffiyeh</span><b>× 2</b></div><div class="it"><span>Gaza T-Shirt</span><b>× 1</b></div></div></div><p id="bm" style="width:190px;text-align:center;font-weight:700;font-size:25px"></p><div class="box"><h3>orders</h3><div id="bo"><div class="it" style="display:block">Total 1000 EGP<br>Donation 700 EGP<br>Status: pending</div></div></div></div>
+<pre style="margin-top:30px;font-size:20px"><i>final</i> batch = _db.batch();
+batch.set(_db.collection(<u>'orders'</u>).doc(), {...});   <s>// create the order</s>
+batch.delete(_cart(uid).doc(line.product.id));     <s>// empty the cart</s>
+<i>return</i> batch.commit();                             <s>// both, or neither</s></pre></div></section>
+
+<section class="slide" id="s18" data-notes="Speaker 5. These are our own ideas, not in the assignment. The passport is the fun one: order something linked to a city and you collect its stamp. The stamps are not stored separately. We calculate them from the user's orders.">
+<h2>What makes Qadiyati different</h2>
+<div class="body row" style="top:176px;gap:90px"><div style="width:560px"><p style="font-weight:650;margin-bottom:22px">Heritage passport</p><div class="pass" id="pass"></div><p class="cap" style="margin-top:26px">Order a product linked to a city to collect its stamp.</p></div>
+<table style="flex:1;align-self:flex-start"><tr><td style="width:240px"><b>Product stories</b></td><td>Every product explains its history</td></tr><tr><td><b>70% donation</b></td><td>Shown on the product, in the cart and in the profile (simulated)</td></tr><tr><td><b>Thank-you card</b></td><td>Appears after each order with the amount given</td></tr><tr><td><b>Shop by city</b></td><td>Filter products by six places in Gaza</td></tr><tr><td><b>Admin page</b></td><td>Add, edit and delete products, update orders, read messages</td></tr><tr><td><b>Contact us</b></td><td>Customers write to the team</td></tr><tr><td><b>Forgot password</b></td><td>Firebase emails a reset link</td></tr></table></div></section>
+
+<section class="slide" id="s17" data-notes="Speaker 5. This is real code from our app, shortened. Be ready to explain each one: a class is a blueprint, ?? gives a default value when something is null, a List keeps items in order, a Map finds a value by its key, async and await wait for the internet without freezing the screen.">
 <h2>The Dart we learned, in our own code</h2><div class="body" style="top:166px"><div class="sn">
 <div><h3>Class and constructor</h3><pre><i>class</i> CartLine {
   <i>final</i> Product product;
@@ -279,12 +284,7 @@ double donationFor(double total) =>
 
 Text(<u>'Inspired by ${item.city}'</u>)</pre></div></div></div></section>
 
-<section class="slide" id="s18" data-notes="Speaker 4. These are our own ideas, not in the assignment. The passport is the fun one: order something linked to a city and you collect its stamp. The stamps are not stored separately. We calculate them from the user's orders.">
-<h2>What makes Qadiyati different</h2>
-<div class="body row" style="top:176px;gap:90px"><div style="width:560px"><p style="font-weight:650;margin-bottom:22px">Heritage passport</p><div class="pass" id="pass"></div><p class="cap" style="margin-top:26px">Order a product linked to a city to collect its stamp.</p></div>
-<table style="flex:1;align-self:flex-start"><tr><td style="width:240px"><b>Product stories</b></td><td>Every product explains its history</td></tr><tr><td><b>70% donation</b></td><td>Shown on the product, in the cart and in the profile (simulated)</td></tr><tr><td><b>Thank-you card</b></td><td>Appears after each order with the amount given</td></tr><tr><td><b>Shop by city</b></td><td>Filter products by six places in Gaza</td></tr><tr><td><b>Admin page</b></td><td>Add, edit and delete products, update orders, read messages</td></tr><tr><td><b>Contact us</b></td><td>Customers write to the team</td></tr><tr><td><b>Forgot password</b></td><td>Firebase emails a reset link</td></tr></table></div></section>
-
-<section class="slide" id="s19" data-notes="Any speaker. This slide connects the app to the course. If the teacher asks about a topic, find it here and open that file. Be honest about email verification: we learned it, but the app does not use it yet.">
+<section class="slide" id="s19" data-notes="Speaker 5. This slide connects the app to the course. If the teacher asks about a topic, find it here and open that file. Be honest about email verification: we learned it, but the app does not use it yet.">
 <h2>Where each lecture appears in the app</h2><div class="body" style="top:160px"><table><tr><th style="width:330px">Lecture</th><th>In our app</th><th style="width:400px">Open this file</th></tr>
 <tr><td>Introduction to Flutter</td><td>One Dart project, built as an Android APK</td><td><code>pubspec.yaml</code></td></tr>
 <tr><td>Dart Basics</td><td>Variables, final and const, functions</td><td><code>helpers.dart</code></td></tr>

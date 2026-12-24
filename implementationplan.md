@@ -142,8 +142,8 @@ Everyone should understand the main flow; each person is the expert on one part.
 1. Login, register, validation, Firebase Auth
 2. Home, categories, search, filter, product details
 3. Favorites, cart, total price
-4. Checkout, orders, profile, impact counter
-5. Firestore structure, security rules, admin, reviews
+4. Firestore structure, security rules, admin, Contact us messages
+5. Checkout, orders, profile, impact counter
 
 ## 9. Not building
 Real payments, delivery tracking, chat, notifications, Arabic interface, iOS, coupons, stock control.

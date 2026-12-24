@@ -34,3 +34,5 @@ checking every feature on Android.
 - **2026-12-24** - Compared the app with the lectures: long lists now use builders, more screens
   use SafeArea, wide screens show 3 columns, and the password can be shown or hidden. 11 tests
   pass. Added the HTML presentation in `presentation/index.html`.
+- **2026-12-24** - Presentation is on GitHub Pages. Reordered so each speaker has all their slides
+  in a row.
