@@ -24,7 +24,10 @@ class ProductScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(item.category),
-        actions: [FavoriteButton(productId: item.id), const SizedBox(width: 8)],
+        actions: [
+          FavoriteButton(productId: item.id),
+          const SizedBox(width: 8),
+        ],
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),

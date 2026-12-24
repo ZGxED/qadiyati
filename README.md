@@ -8,5 +8,6 @@ the war. 70% of each order goes to helping families in Gaza (simulated). Univers
 - [Implementation plan](implementationplan.md)
 - [Notes](notes.md)
 - [Progress](progress.md)
+- [Presentation](presentation/index.html): download it and open it in a browser. It works offline.
 
 Donations and payments in this app are simulated. No real money is collected.

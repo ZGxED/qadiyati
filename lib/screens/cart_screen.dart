@@ -26,9 +26,10 @@ class CartScreen extends StatelessWidget {
           : Column(
               children: [
                 Expanded(
-                  child: ListView(
+                  child: ListView.builder(
                     padding: const EdgeInsets.all(12),
-                    children: [for (final line in lines) _CartRow(line)],
+                    itemCount: lines.length,
+                    itemBuilder: (_, i) => _CartRow(lines[i]),
                   ),
                 ),
                 Padding(

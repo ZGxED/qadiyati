@@ -25,6 +25,12 @@ Things the team should understand and be ready to explain.
   for the same reason. Sign up does say when an email is already used, so people know to log in.
 - **Can two accounts use one email?** No. Firebase Authentication refuses the second sign up.
 
+- **Why `ListView.builder` and `GridView.builder`?** They only create the items near the screen,
+  so long lists stay fast. Forms and Profile are short, so they use a normal list.
+- **Where is `SafeArea`?** Around screens that have no bottom bar, so nothing sits under the
+  camera or the gesture line. On the main tabs, AppBar and NavigationBar already do this.
+- **Do we verify emails?** Not yet. `sendEmailVerification()` after sign up would be the next step.
+
 ## Where to find things in the code
 | Question | File |
 |---|---|

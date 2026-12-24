@@ -54,38 +54,40 @@ class _ContactScreenState extends State<ContactScreen> {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Contact us')),
-      body: Form(
-        key: _form,
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            const Icon(Icons.forum_outlined, size: 56, color: olive),
-            const SizedBox(height: 12),
-            Text(
-              'A question about an order, a product or our cause? '
-              'Write to the Qadiyati team. Your message is sent with your '
-              'account email: $email',
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 20),
-            TextFormField(
-              controller: _message,
-              decoration: const InputDecoration(
-                labelText: 'Your message',
-                alignLabelWithHint: true,
+      body: SafeArea(
+        child: Form(
+          key: _form,
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              const Icon(Icons.forum_outlined, size: 56, color: olive),
+              const SizedBox(height: 12),
+              Text(
+                'A question about an order, a product or our cause? '
+                'Write to the Qadiyati team. Your message is sent with your '
+                'account email: $email',
+                textAlign: TextAlign.center,
               ),
-              minLines: 5,
-              maxLines: 8,
-              maxLength: 1000,
-              validator: validateRequired,
-            ),
-            const SizedBox(height: 12),
-            LoadingButton(
-              text: 'Send message',
-              loading: _loading,
-              onPressed: _send,
-            ),
-          ],
+              const SizedBox(height: 20),
+              TextFormField(
+                controller: _message,
+                decoration: const InputDecoration(
+                  labelText: 'Your message',
+                  alignLabelWithHint: true,
+                ),
+                minLines: 5,
+                maxLines: 8,
+                maxLength: 1000,
+                validator: validateRequired,
+              ),
+              const SizedBox(height: 12),
+              LoadingButton(
+                text: 'Send message',
+                loading: _loading,
+                onPressed: _send,
+              ),
+            ],
+          ),
         ),
       ),
     );

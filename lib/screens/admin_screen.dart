@@ -32,8 +32,10 @@ class AdminScreen extends StatelessWidget {
             ],
           ),
         ),
-        body: const TabBarView(
-          children: [_ProductsTab(), _OrdersTab(), _MessagesTab()],
+        body: const SafeArea(
+          child: TabBarView(
+            children: [_ProductsTab(), _OrdersTab(), _MessagesTab()],
+          ),
         ),
       ),
     );
@@ -52,13 +54,15 @@ class _ProductsTab extends StatelessWidget {
       MaterialPageRoute(builder: (_) => ProductFormScreen(product: product)),
     );
 
-    return ListView(
-      padding: const EdgeInsets.all(12),
+    return Column(
       children: [
-        FilledButton.icon(
-          icon: const Icon(Icons.add),
-          label: const Text('Add product'),
-          onPressed: data.categories.isEmpty ? null : edit,
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+          child: FilledButton.icon(
+            icon: const Icon(Icons.add),
+            label: const Text('Add product'),
+            onPressed: data.categories.isEmpty ? null : edit,
+          ),
         ),
         if (data.products.isEmpty || data.categories.isEmpty)
           TextButton(
@@ -68,19 +72,27 @@ class _ProductsTab extends StatelessWidget {
             ),
             child: const Text('Load sample products'),
           ),
-        for (final product in data.products)
-          Card(
-            child: ListTile(
-              title: Text(product.name),
-              subtitle: Text(money(product.price)),
-              onTap: () => edit(product),
-              trailing: IconButton(
-                tooltip: 'Delete',
-                icon: const Icon(Icons.delete_outline),
-                onPressed: () => _confirmDelete(context, product),
-              ),
-            ),
+        Expanded(
+          child: ListView.builder(
+            padding: const EdgeInsets.all(12),
+            itemCount: data.products.length,
+            itemBuilder: (context, i) {
+              final product = data.products[i];
+              return Card(
+                child: ListTile(
+                  title: Text(product.name),
+                  subtitle: Text(money(product.price)),
+                  onTap: () => edit(product),
+                  trailing: IconButton(
+                    tooltip: 'Delete',
+                    icon: const Icon(Icons.delete_outline),
+                    onPressed: () => _confirmDelete(context, product),
+                  ),
+                ),
+              );
+            },
           ),
+        ),
       ],
     );
   }
@@ -139,26 +151,25 @@ class _OrdersTabState extends State<_OrdersTab> {
             text: 'No orders yet.',
           );
         }
-        return ListView(
+        final orders = snapshot.data!;
+        return ListView.builder(
           padding: const EdgeInsets.all(12),
-          children: [
-            for (final order in snapshot.data!)
-              OrderCard(
-                order: order,
-                showCustomer: true,
-                status: DropdownButton<String>(
-                  value: order.status,
-                  items: [
-                    for (final status in ShopOrder.statuses)
-                      DropdownMenuItem(value: status, child: Text(status)),
-                  ],
-                  onChanged: (status) => trySave(
-                    context,
-                    () => _service.setStatus(order.id, status!),
-                  ),
-                ),
+          itemCount: orders.length,
+          itemBuilder: (context, i) => OrderCard(
+            order: orders[i],
+            showCustomer: true,
+            status: DropdownButton<String>(
+              value: orders[i].status,
+              items: [
+                for (final status in ShopOrder.statuses)
+                  DropdownMenuItem(value: status, child: Text(status)),
+              ],
+              onChanged: (status) => trySave(
+                context,
+                () => _service.setStatus(orders[i].id, status!),
               ),
-          ],
+            ),
+          ),
         );
       },
     );
@@ -195,17 +206,16 @@ class _MessagesTabState extends State<_MessagesTab> {
             text: 'No messages yet.',
           );
         }
-        return ListView(
+        final messages = snapshot.data!;
+        return ListView.builder(
           padding: const EdgeInsets.all(12),
-          children: [
-            for (final message in snapshot.data!)
-              Card(
-                child: ListTile(
-                  title: Text(message.text),
-                  subtitle: Text('${message.name} - ${message.email}'),
-                ),
-              ),
-          ],
+          itemCount: messages.length,
+          itemBuilder: (_, i) => Card(
+            child: ListTile(
+              title: Text(messages[i].text),
+              subtitle: Text('${messages[i].name} - ${messages[i].email}'),
+            ),
+          ),
         );
       },
     );

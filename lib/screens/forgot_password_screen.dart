@@ -59,39 +59,41 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   'new password. Check your spam folder too, then come back '
                   'and log in.',
             )
-          : Form(
-              key: _form,
-              child: ListView(
-                padding: const EdgeInsets.all(24),
-                children: [
-                  const Icon(Icons.lock_reset, size: 56, color: olive),
-                  const SizedBox(height: 12),
-                  const Text(
-                    'Enter your account email and we will send you a link to '
-                    'choose a new password.',
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 20),
-                  TextFormField(
-                    controller: _email,
-                    decoration: const InputDecoration(labelText: 'Email'),
-                    keyboardType: TextInputType.emailAddress,
-                    validator: validateEmail,
-                  ),
-                  const SizedBox(height: 20),
-                  LoadingButton(
-                    text: 'Send link',
-                    loading: _loading,
-                    onPressed: _send,
-                  ),
-                  const SizedBox(height: 20),
-                  const Text(
-                    'There is no username: you log in with your email. Not '
-                    'sure which one you used? Try each of your emails. Only '
-                    'the one with an account gets a link.',
-                    textAlign: TextAlign.center,
-                  ),
-                ],
+          : SafeArea(
+              child: Form(
+                key: _form,
+                child: ListView(
+                  padding: const EdgeInsets.all(24),
+                  children: [
+                    const Icon(Icons.lock_reset, size: 56, color: olive),
+                    const SizedBox(height: 12),
+                    const Text(
+                      'Enter your account email and we will send you a link to '
+                      'choose a new password.',
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 20),
+                    TextFormField(
+                      controller: _email,
+                      decoration: const InputDecoration(labelText: 'Email'),
+                      keyboardType: TextInputType.emailAddress,
+                      validator: validateEmail,
+                    ),
+                    const SizedBox(height: 20),
+                    LoadingButton(
+                      text: 'Send link',
+                      loading: _loading,
+                      onPressed: _send,
+                    ),
+                    const SizedBox(height: 20),
+                    const Text(
+                      'There is no username: you log in with your email. Not '
+                      'sure which one you used? Try each of your emails. Only '
+                      'the one with an account gets a link.',
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
+                ),
               ),
             ),
     );

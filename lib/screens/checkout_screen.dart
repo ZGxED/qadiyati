@@ -67,48 +67,52 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Checkout')),
-      body: Form(
-        key: _form,
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            TextFormField(
-              controller: _address,
-              decoration: const InputDecoration(labelText: 'Delivery address'),
-              maxLines: 2,
-              validator: validateRequired,
-            ),
-            const SizedBox(height: 12),
-            TextFormField(
-              controller: _phone,
-              decoration: const InputDecoration(labelText: 'Phone number'),
-              keyboardType: TextInputType.phone,
-              validator: validatePhone,
-            ),
-            const SizedBox(height: 16),
-            const Text('Payment: cash on delivery'),
-            const Divider(height: 32),
-            for (final line in lines)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 6),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text('${line.quantity} x ${line.product.name}'),
-                    ),
-                    Text(money(line.total)),
-                  ],
+      body: SafeArea(
+        child: Form(
+          key: _form,
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              TextFormField(
+                controller: _address,
+                decoration: const InputDecoration(
+                  labelText: 'Delivery address',
                 ),
+                maxLines: 2,
+                validator: validateRequired,
               ),
-            const SizedBox(height: 8),
-            TotalRows(total: cartTotal(lines)),
-            const SizedBox(height: 20),
-            LoadingButton(
-              text: 'Place order',
-              loading: _loading,
-              onPressed: () => _placeOrder(lines),
-            ),
-          ],
+              const SizedBox(height: 12),
+              TextFormField(
+                controller: _phone,
+                decoration: const InputDecoration(labelText: 'Phone number'),
+                keyboardType: TextInputType.phone,
+                validator: validatePhone,
+              ),
+              const SizedBox(height: 16),
+              const Text('Payment: cash on delivery'),
+              const Divider(height: 32),
+              for (final line in lines)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 6),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text('${line.quantity} x ${line.product.name}'),
+                      ),
+                      Text(money(line.total)),
+                    ],
+                  ),
+                ),
+              const SizedBox(height: 8),
+              TotalRows(total: cartTotal(lines)),
+              const SizedBox(height: 20),
+              LoadingButton(
+                text: 'Place order',
+                loading: _loading,
+                onPressed: () => _placeOrder(lines),
+              ),
+            ],
+          ),
         ),
       ),
     );

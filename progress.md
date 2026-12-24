@@ -31,3 +31,6 @@ checking every feature on Android.
   message needs the updated rules to be published first.
 - **2026-12-24** - The team tested the app on a real phone and it works. Added Forgot password
   (Firebase emails a reset link); still to try with a real email.
+- **2026-12-24** - Compared the app with the lectures: long lists now use builders, more screens
+  use SafeArea, wide screens show 3 columns, and the password can be shown or hidden. 11 tests
+  pass. Added the HTML presentation in `presentation/index.html`.

@@ -100,27 +100,37 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
     );
 
     return Scaffold(
-      appBar: AppBar(title: Text(_old == null ? 'Add product' : 'Edit product')),
-      body: Form(
-        key: _form,
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            children: [
-              textField('Name', _name),
-              textField(
-                'Price (EGP)',
-                _price,
-                keyboard: const TextInputType.numberWithOptions(decimal: true),
-                validator: validatePrice,
-              ),
-              choice('Category', _category, categories, (v) => _category = v),
-              choice('City', _city, gazaCities, (v) => _city = v),
-              textField('Description', _description, lines: 2),
-              textField('Story', _story, lines: 4),
-              textField('Image URL', _image),
-              LoadingButton(text: 'Save', loading: _loading, onPressed: _save),
-            ],
+      appBar: AppBar(
+        title: Text(_old == null ? 'Add product' : 'Edit product'),
+      ),
+      body: SafeArea(
+        child: Form(
+          key: _form,
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              children: [
+                textField('Name', _name),
+                textField(
+                  'Price (EGP)',
+                  _price,
+                  keyboard: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                  validator: validatePrice,
+                ),
+                choice('Category', _category, categories, (v) => _category = v),
+                choice('City', _city, gazaCities, (v) => _city = v),
+                textField('Description', _description, lines: 2),
+                textField('Story', _story, lines: 4),
+                textField('Image URL', _image),
+                LoadingButton(
+                  text: 'Save',
+                  loading: _loading,
+                  onPressed: _save,
+                ),
+              ],
+            ),
           ),
         ),
       ),

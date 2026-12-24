@@ -19,15 +19,15 @@ class OrdersScreen extends StatelessWidget {
               icon: Icons.receipt_long_outlined,
               text: 'You have no orders yet.',
             )
-          : ListView(
-              padding: const EdgeInsets.all(12),
-              children: [
-                for (final order in orders)
-                  OrderCard(
-                    order: order,
-                    status: Chip(label: Text(order.status)),
-                  ),
-              ],
+          : SafeArea(
+              child: ListView.builder(
+                padding: const EdgeInsets.all(12),
+                itemCount: orders.length,
+                itemBuilder: (_, i) => OrderCard(
+                  order: orders[i],
+                  status: Chip(label: Text(orders[i].status)),
+                ),
+              ),
             ),
     );
   }

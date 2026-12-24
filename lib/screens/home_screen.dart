@@ -23,6 +23,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final data = context.watch<ProductProvider>();
+    final categories = ['', ...data.categories]; // '' is the All chip
     final products = filterProducts(
       data.products,
       search: _search,
@@ -47,20 +48,18 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           SizedBox(
             height: 56,
-            child: ListView(
+            child: ListView.builder(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 12),
-              children: [
-                for (final category in ['', ...data.categories])
-                  Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: ChoiceChip(
-                      label: Text(category.isEmpty ? 'All' : category),
-                      selected: _category == category,
-                      onSelected: (_) => setState(() => _category = category),
-                    ),
-                  ),
-              ],
+              itemCount: categories.length,
+              itemBuilder: (_, i) => Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: ChoiceChip(
+                  label: Text(categories[i].isEmpty ? 'All' : categories[i]),
+                  selected: _category == categories[i],
+                  onSelected: (_) => setState(() => _category = categories[i]),
+                ),
+              ),
             ),
           ),
           Padding(
@@ -122,7 +121,10 @@ class _HomeScreenState extends State<HomeScreen> {
       );
     }
     if (products.isEmpty) {
-      return const EmptyState(icon: Icons.search_off, text: 'No products found.');
+      return const EmptyState(
+        icon: Icons.search_off,
+        text: 'No products found.',
+      );
     }
     return ProductGrid(products: products);
   }

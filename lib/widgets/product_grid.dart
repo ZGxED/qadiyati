@@ -8,7 +8,8 @@ import '../screens/product_screen.dart';
 import '../theme.dart';
 import 'common.dart';
 
-/// Two columns of products, used by Home and Favorites.
+/// A grid of products, used by Home and Favorites.
+/// The builder only creates the cards that are on the screen.
 class ProductGrid extends StatelessWidget {
   final List<Product> products;
 
@@ -16,10 +17,12 @@ class ProductGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isWide =
+        MediaQuery.sizeOf(context).width >= 600; // tablet or landscape
     return GridView.builder(
       padding: const EdgeInsets.all(12),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: isWide ? 3 : 2,
         mainAxisExtent: 268,
         crossAxisSpacing: 10,
         mainAxisSpacing: 10,
